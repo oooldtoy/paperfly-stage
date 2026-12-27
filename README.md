@@ -37,7 +37,7 @@
   <a href="#兼容性与更新">兼容性</a>
 </p>
 
-每次推送和 Pull Request 都会由 GitHub Actions 运行检查并构建 Debug APK；成功运行的 APK 可从对应的 Actions 记录下载，保留 14 天。该测试包不等同于正式发行版。
+每次推送和 Pull Request 都会由 GitHub Actions 运行检查并构建 Debug APK；Actions artifact 保留 14 天。`main` 上构建成功后还会更新[滚动 CI 预览版](https://github.com/oooldtoy/paperfly-stage/releases/tag/ci-latest)。预览版是 Debug 测试包，不是正式版，不能用于覆盖安装正式版。
 
 <br />
 

@@ -2,6 +2,8 @@ name: Android build
 
 on:
   push:
+    branches:
+      - '**'
   pull_request:
   workflow_dispatch:
 
@@ -48,3 +50,39 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+  publish-preview:
+    name: Publish rolling CI preview
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download Debug APK
+        uses: actions/download-artifact@v4
+        with:
+          name: paperfly-stage-debug-apk
+
+      - name: Create or update rolling preview release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view ci-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create ci-latest \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --title "CI Preview Build" \
+              --notes "Rolling Debug APK from successful main builds. This is a test build, not an official stable release." \
+              --prerelease
+          fi
+          gh release edit ci-latest \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "CI Preview Build" \
+            --notes "Latest successful main build: $GITHUB_SHA. Debug APK for testing only; not an official stable release."
+          mv app-debug.apk paperfly-stage-debug.apk
+          gh release upload ci-latest \
+            --repo "$GITHUB_REPOSITORY" \
+            --clobber \
+            paperfly-stage-debug.apk

@@ -37,7 +37,7 @@ Pin a lecture above your notes, drag a passage from the browser into a document,
   <a href="#compatibility--updates">Compatibility</a>
 </p>
 
-Every push and pull request runs checks and builds a Debug APK with GitHub Actions. Download the APK from the corresponding Actions run; artifacts are retained for 14 days. This test build is not an official release.
+Every push and pull request runs checks and builds a Debug APK with GitHub Actions; Actions artifacts are retained for 14 days. Successful builds on `main` also update the [rolling CI preview release](https://github.com/oooldtoy/paperfly-stage/releases/tag/ci-latest). It is a Debug test build, not an official release, and cannot upgrade an official installation.
 
 <br />
 
