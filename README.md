@@ -17,6 +17,9 @@
   <a href="https://github.com/businiaoyo/paperfly-stage/releases/latest">
     <img src="https://img.shields.io/github/downloads/businiaoyo/paperfly-stage/total?style=flat-square&label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&color=2563eb" alt="累计下载" />
   </a>
+  <a href="https://github.com/oooldtoy/paperfly-stage/actions/workflows/android-build.yml">
+    <img src="https://github.com/oooldtoy/paperfly-stage/actions/workflows/android-build.yml/badge.svg" alt="Android build" />
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MITNC--1.0-dc2626?style=flat-square" alt="License: MITNC-1.0" />
   </a>
@@ -33,6 +36,8 @@
   &nbsp;·&nbsp;
   <a href="#兼容性与更新">兼容性</a>
 </p>
+
+每次推送和 Pull Request 都会由 GitHub Actions 运行检查并构建 Debug APK；成功运行的 APK 可从对应的 Actions 记录下载，保留 14 天。该测试包不等同于正式发行版。
 
 <br />
 

@@ -17,6 +17,9 @@ Pin a lecture above your notes, drag a passage from the browser into a document,
   <a href="https://github.com/businiaoyo/paperfly-stage/releases/latest">
     <img src="https://img.shields.io/github/downloads/businiaoyo/paperfly-stage/total?style=flat-square&label=Downloads&color=2563eb" alt="Total Downloads" />
   </a>
+  <a href="https://github.com/oooldtoy/paperfly-stage/actions/workflows/android-build.yml">
+    <img src="https://github.com/oooldtoy/paperfly-stage/actions/workflows/android-build.yml/badge.svg" alt="Android build" />
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MITNC--1.0-dc2626?style=flat-square" alt="License: MITNC-1.0" />
   </a>
@@ -33,6 +36,8 @@ Pin a lecture above your notes, drag a passage from the browser into a document,
   &nbsp;·&nbsp;
   <a href="#compatibility--updates">Compatibility</a>
 </p>
+
+Every push and pull request runs checks and builds a Debug APK with GitHub Actions. Download the APK from the corresponding Actions run; artifacts are retained for 14 days. This test build is not an official release.
 
 <br />
 
